@@ -1,0 +1,122 @@
+:root {
+  --bg: #101820;
+  --surface: #19232f;
+  --accent: #4fd1c5;
+  --accent-strong: #2bc1a9;
+  --text: #f7fbff;
+  --muted: #8fa3b2;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #2a4f7d 0%, #080c14 55%);
+  color: var(--text);
+}
+
+.calculator-container {
+  width: min(560px, calc(100vw - 32px));
+  border-radius: 32px;
+  padding: 30px;
+  background: linear-gradient(180deg, rgba(18, 30, 48, 0.96), rgba(13, 18, 27, 0.98));
+  box-shadow: var(--shadow);
+}
+
+.calculator-title {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.calculator-screen {
+  min-height: 110px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 24px;
+  padding: 22px 24px;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  text-align: right;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(90px, 1fr));
+  gap: 16px;
+}
+
+.button {
+  border: none;
+  border-radius: 18px;
+  padding: 24px 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.button:hover,
+.button:focus-visible {
+  background: rgba(79, 209, 197, 0.24);
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button-op {
+  background: rgba(79, 209, 197, 0.24);
+}
+
+.button-clear {
+  background: rgba(246, 66, 105, 0.24);
+  color: #ffccd5;
+}
+
+.button-clear-bottom {
+  grid-column: span 2;
+}
+
+.button-equals {
+  background: linear-gradient(180deg, #4fd1c5, #2bc1a9);
+  color: #08141d;
+}
+
+@media (max-width: 460px) {
+  .calculator-container {
+    width: min(100%, calc(100vw - 24px));
+    padding: 22px;
+  }
+
+  .button-grid {
+    grid-template-columns: repeat(4, minmax(70px, 1fr));
+    gap: 12px;
+  }
+
+  .button {
+    padding: 20px 0;
+    font-size: 1.1rem;
+  }
+
+}
